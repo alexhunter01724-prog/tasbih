@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasbih Counter</title>
+<style>
+body { background:#0f3d2e; color:white; text-align:center; }
+#num { font-size:80px; margin:10px; }
+button { background:gold; color:black; font-size:22px; border:none; border-radius:50px; padding:14px 28px; margin:6px; }
+</style>
+</head>
+<body>
+<h1>TASBIH COUNTER</h1>
+<h2 id="num">0</h2>
+<p id="msg"></p>
+<button onclick="count()">COUNT</button>
+<button onclick="reset()">RESET</button>
+<script>
+num.innerText = localStorage.count || 0;
+function count() {
+  num.innerText++;
+  localStorage.count = num.innerText;
+  if (num.innerText == 33) msg.innerText = "MASHALLAH! ৩৩ বার হয়েছে";
+}
+function reset() {
+  num.innerText = 0;
+  localStorage.count = 0;
+  msg.innerText = "";
+}
+const c = document.createElement("canvas");
+c.width = c.height = 192;
+const x = c.getContext("2d");
+x.fillStyle = "#0f3d2e";
+x.fillRect(0, 0, 192, 192);
+x.font = "120px serif";
+x.textAlign = "center";
+x.textBaseline = "middle";
+x.fillText("💎", 96, 106);
+const icon = document.createElement("link");
+icon.rel = "icon";
+icon.sizes = "192x192";
+icon.href = c.toDataURL();
+document.head.appendChild(icon);
+</script>
+</body>
+</html>
